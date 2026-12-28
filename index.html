@@ -576,8 +576,8 @@ document.addEventListener('submit',async e=>{
  btn.disabled=true;btn.textContent='Invio in corso…';out.textContent='';out.hidden=true;
  try{
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
-  const r=await fetch('https://formsubmit.co/ajax/'+S.contacts.email,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({Nome:n,Email:m,Messaggio:msg,_replyto:m,_subject:'Nuova richiesta dal sito – '+n,_template:'table',_captcha:'false'})});
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({access_key:'32bef78f-7edb-4331-88b2-209a1d702f38',subject:'Nuova richiesta dal sito – '+n,from_name:'Sito Alessia Giarratana',name:n,email:m,replyto:m,message:msg})});
   clearTimeout(to);
   const d=await r.json().catch(()=>({}));
   if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'errore');
