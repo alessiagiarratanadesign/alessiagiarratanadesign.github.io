@@ -575,8 +575,10 @@ document.addEventListener('submit',async e=>{
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){out.textContent='Controlla l’indirizzo email.';return}
  btn.disabled=true;btn.textContent='Invio in corso…';out.textContent='';out.hidden=true;
  try{
-  const r=await fetch('https://formsubmit.co/ajax/'+S.contacts.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+  const r=await fetch('https://formsubmit.co/ajax/'+S.contacts.email,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
    body:JSON.stringify({Nome:n,Email:m,Messaggio:msg,_replyto:m,_subject:'Nuova richiesta dal sito – '+n,_template:'table',_captcha:'false'})});
+  clearTimeout(to);
   const d=await r.json().catch(()=>({}));
   if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'errore');
   f.reset();out.hidden=false;out.textContent='Grazie, messaggio inviato! Ti risponderò al più presto.';
